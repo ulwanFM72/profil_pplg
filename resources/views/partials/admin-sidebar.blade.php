@@ -7,6 +7,7 @@
         ['admin.laboratorium.index', 'Laboratorium', 'laboratorium'],
         ['admin.asset.index', 'Asset', 'asset'],
         ['admin.galeri.index', 'Galeri', 'galeri'],
+        ['admin.showcase.index', 'Showcase', 'showcase'],
         ['admin.angkatan.index', 'Angkatan', 'angkatan'],
         ['admin.statistik.index', 'Statistik', 'statistik'],
         ['admin.keunggulan.index', 'Keunggulan', 'keunggulan'],

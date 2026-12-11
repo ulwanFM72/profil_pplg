@@ -23,7 +23,7 @@
         <div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
             @foreach ($stats as $s)
                 <div class="nb-card p-5 {{ ['bg-sun', 'bg-sky', 'bg-leaf', 'bg-white'][$loop->index % 4] }}">
-                    <p class="text-4xl font-extrabold">{{ number_format($s->nilai, 0, ',', '.') }}</p>
+                    <p class="text-4xl font-extrabold">{{ number_format($s->nilaiAktual(), 0, ',', '.') }}</p>
                     <p class="mt-1 font-bold">{{ $s->label }}</p>
                 </div>
             @endforeach

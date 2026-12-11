@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\{
     LoginController,
     ProfilController,
     SejarahController,
+    ShowcaseController,
     StatistikController,
     TimelineController
 };
@@ -39,6 +40,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 'angkatan' => AngkatanController::class,
                 'statistik' => StatistikController::class,
                 'keunggulan' => KeunggulanController::class,
+                'showcase' => ShowcaseController::class,
             ] as $uri => $controller
         ) {
             Route::resource($uri, $controller)->except('show');

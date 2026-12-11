@@ -8,12 +8,13 @@
     <div class="card admin-shadow bg-white">
         <div class="table-responsive">
         <table class="table mb-0 align-middle">
-            <thead><tr><th>Label</th><th>Nilai</th><th>Urutan</th><th>Tampil</th><th class="text-end">Aksi</th></tr></thead>
+            <thead><tr><th>Label</th><th>Nilai</th><th>Sumber</th><th>Urutan</th><th>Tampil</th><th class="text-end">Aksi</th></tr></thead>
             <tbody>
                 @forelse ($rows as $row)
                     <tr>
                         <td class="fw-bold">{{ $row->label }}</td>
-                        <td>{{ $row->nilai }}</td>
+                        <td class="fw-bold">{{ number_format($row->nilaiAktual(), 0, ',', '.') }}</td>
+                        <td>@if ($row->sumber === 'manual')<span class="badge text-bg-secondary">Manual</span>@else<span class="badge text-bg-info">Otomatis · {{ ucfirst($row->sumber) }}</span>@endif</td>
                         <td>{{ $row->urutan }}</td>
                         <td><span class="badge text-bg-{{ $row->tampil ? 'success' : 'secondary' }}">{{ $row->tampil ? 'Ya' : 'Tidak' }}</span></td>
                         <td class="text-end">
@@ -22,7 +23,7 @@
                         </td>
                     </tr>
                 @empty
-                    <x-admin.empty-state :colspan="5" />
+                    <x-admin.empty-state :colspan="6" />
                 @endforelse
             </tbody>
         </table>

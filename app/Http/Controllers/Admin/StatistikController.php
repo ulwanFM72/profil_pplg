@@ -17,9 +17,18 @@ class StatistikController extends ResourceController
     protected string $orderBy = 'urutan';
     protected string $direction = 'asc';
 
+    protected function formData(): array
+    {
+        return ['sumberList' => Statistik::SUMBER];
+    }
+
     protected function payload(array $data, ?Model $item): array
     {
         $data['urutan'] = $data['urutan'] ?? 0;
+        // Sumber otomatis: simpan juga nilai terakhir sebagai cadangan; tampilan publik tetap memakai angka live.
+        $data['nilai'] = $data['sumber'] === 'manual'
+            ? (int) ($data['nilai'] ?? 0)
+            : (Statistik::hitung($data['sumber']) ?? 0);
 
         return $data;
     }

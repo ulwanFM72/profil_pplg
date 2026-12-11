@@ -64,6 +64,65 @@ document.addEventListener('click', (e) => {
     }));
 });
 
+// --- Carousel Showcase ---
+// Markup: [data-carousel] > [data-carousel-track] > [data-carousel-slide]; kontrol opsional:
+// [data-carousel-prev|next|dot|status]. Berbasis CSS scroll-snap, jadi swipe sentuh bekerja bawaan.
+document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('[data-carousel-track]');
+    const slides = [...root.querySelectorAll('[data-carousel-slide]')];
+    if (!track || slides.length === 0) return;
+
+    const prev = root.querySelector('[data-carousel-prev]');
+    const next = root.querySelector('[data-carousel-next]');
+    const dots = [...root.querySelectorAll('[data-carousel-dot]')];
+    const status = root.querySelector('[data-carousel-status]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+
+    const offsetOf = (i) => slides[i].offsetLeft - slides[0].offsetLeft;
+
+    const render = (i) => {
+        index = i;
+        dots.forEach((d, n) => (n === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+        if (prev) prev.disabled = i === 0;
+        if (next) next.disabled = i === slides.length - 1;
+        if (status) status.textContent = `Karya ${i + 1} dari ${slides.length}`;
+    };
+
+    const goTo = (i) => {
+        const target = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: offsetOf(target), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        render(target);
+    };
+
+    const sync = () => {
+        let best = 0;
+        slides.forEach((_, n) => {
+            if (Math.abs(offsetOf(n) - track.scrollLeft) < Math.abs(offsetOf(best) - track.scrollLeft)) best = n;
+        });
+        if (best !== index) render(best);
+    };
+
+    let ticking = false;
+    track.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { sync(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', () => track.scrollTo({ left: offsetOf(index), behavior: 'auto' }));
+
+    prev?.addEventListener('click', () => goTo(index - 1));
+    next?.addEventListener('click', () => goTo(index + 1));
+    dots.forEach((d, n) => d.addEventListener('click', () => goTo(n)));
+    root.addEventListener('keydown', (e) => {
+        if (e.target.closest('input, textarea, select')) return;
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+    });
+
+    render(0);
+});
+
 // --- Scroll reveal ---
 function initReveal(root = document) {
     const targets = root.querySelectorAll('.nb-card:not(.reveal), .stat-card:not(.reveal), section h2:not(.reveal)');

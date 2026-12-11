@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\{Angkatan, Asset, Galeri, Laboratorium, ProgramKeahlian};
+use App\Models\{Angkatan, Asset, Galeri, Laboratorium, ProgramKeahlian, Showcase};
 
 class DashboardService
 {
@@ -15,6 +15,7 @@ class DashboardService
                 'Laboratorium' => Laboratorium::count(),
                 'Asset' => (int) Asset::sum('jumlah'),
                 'Galeri' => Galeri::count(),
+                'Showcase' => Showcase::count(),
                 'Angkatan' => Angkatan::count(),
                 'Guru' => $program?->jumlah_guru ?? 0,
                 'Siswa' => $program?->jumlah_siswa ?? 0,

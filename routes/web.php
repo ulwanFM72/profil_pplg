@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Site\{AssetController, GaleriController, HomeController, LaboratoriumController, ProfilController};
+use App\Http\Controllers\Site\{AssetController, GaleriController, HomeController, LaboratoriumController, ProfilController, ShowcaseController};
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('ensure-program')->group(function () {
@@ -12,5 +12,7 @@ Route::get('laboratorium', [LaboratoriumController::class, 'index'])->name('labo
 Route::get('laboratorium/{laboratorium}', [LaboratoriumController::class, 'show'])->name('laboratorium.show');
 Route::get('asset', AssetController::class)->name('asset');
 Route::get('galeri', GaleriController::class)->name('galeri');
+Route::get('showcase', [ShowcaseController::class, 'index'])->name('showcase.index');
+Route::get('showcase/{slug}', [ShowcaseController::class, 'show'])->name('showcase.show');
 
 require __DIR__.'/admin.php';

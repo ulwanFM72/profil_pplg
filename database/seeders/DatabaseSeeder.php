@@ -83,8 +83,8 @@ Melalui pembelajaran teori dan praktik, siswa PPLG dipersiapkan untuk memiliki k
             ]);
         }
 
-        foreach ([['Siswa', 360], ['Guru', 12], ['Laboratorium', 3], ['Angkatan', 3]] as $i => [$l, $n]) {
-            Statistik::create(['label' => $l, 'nilai' => $n, 'urutan' => $i]);
+        foreach ([['Siswa', 360, 'siswa'], ['Guru', 12, 'guru'], ['Laboratorium', 3, 'laboratorium'], ['Angkatan', 3, 'angkatan']] as $i => [$l, $n, $src]) {
+            Statistik::create(['label' => $l, 'nilai' => $n, 'sumber' => $src, 'urutan' => $i]);
         }
     }
 }

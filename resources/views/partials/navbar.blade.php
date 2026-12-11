@@ -5,6 +5,7 @@
         ['Laboratorium', 'laboratorium.index', 'laboratorium.*'],
         ['Asset', 'asset', 'asset'],
         ['Galeri', 'galeri', 'galeri'],
+        ['Showcase', 'showcase.index', 'showcase.*'],
     ];
 @endphp
 <header class="sticky top-0 z-40 border-b-[3px] border-ink bg-white">
