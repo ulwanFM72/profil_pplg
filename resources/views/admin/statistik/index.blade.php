@@ -29,5 +29,5 @@
         </table>
         </div>
     </div>
-    <div class="mt-3">{{ $rows->links() }}</div>
+    <div class="mt-3">{{ $rows->links('pagination::bootstrap-5') }}</div>
 </x-admin-layout>
