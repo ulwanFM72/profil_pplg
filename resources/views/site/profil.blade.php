@@ -11,7 +11,7 @@
         </dl>
     </x-section>
 
-    @if ($program->sejarah).
+    @if ($program->sejarah)
     <x-section title="Sejarah">
         <p class="mb-10 max-w-prose text-lg leading-relaxed">{!! nl2br(e($program->sejarah->narasi)) !!}</p>
 

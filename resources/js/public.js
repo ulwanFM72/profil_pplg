@@ -64,6 +64,29 @@ document.addEventListener('click', (e) => {
     }));
 });
 
+// --- Scroll reveal ---
+function initReveal(root = document) {
+    const targets = root.querySelectorAll('.nb-card:not(.reveal), .stat-card:not(.reveal), section h2:not(.reveal)');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        targets.forEach((el) => el.classList.add('reveal', 'reveal-visible'));
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+}
+initReveal();
+document.addEventListener('livewire:navigated', () => initReveal());
+window.addEventListener('livewire:init', () => {
+    window.Livewire.hook('morph.updated', ({ el }) => initReveal(el.closest('body') ?? document));
+});
+
 // --- Carousel Showcase ---
 // Markup: [data-carousel] > [data-carousel-track] > [data-carousel-slide]; kontrol opsional:
 // [data-carousel-prev|next|dot|status]. Berbasis CSS scroll-snap, jadi swipe sentuh bekerja bawaan.
@@ -121,27 +144,4 @@ document.querySelectorAll('[data-carousel]').forEach((root) => {
     });
 
     render(0);
-});
-
-// --- Scroll reveal ---
-function initReveal(root = document) {
-    const targets = root.querySelectorAll('.nb-card:not(.reveal), .stat-card:not(.reveal), section h2:not(.reveal)');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        targets.forEach((el) => el.classList.add('reveal', 'reveal-visible'));
-        return;
-    }
-    const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('reveal-visible');
-                io.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    targets.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
-}
-initReveal();
-document.addEventListener('livewire:navigated', () => initReveal());
-window.addEventListener('livewire:init', () => {
-    window.Livewire.hook('morph.updated', ({ el }) => initReveal(el.closest('body') ?? document));
 });

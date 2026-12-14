@@ -1,0 +1,38 @@
+{
+  "resources/css/admin.css": {
+    "file": "assets/admin-BEz_n3HB.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
+  "resources/css/public.css": {
+    "file": "assets/public-CH9bZqHU.css",
+    "name": "public",
+    "names": [
+      "public.css"
+    ],
+    "src": "resources/css/public.css",
+    "isEntry": true
+  },
+  "resources/js/admin-charts.js": {
+    "file": "assets/admin-charts-DePNCZYS.js",
+    "name": "admin-charts",
+    "src": "resources/js/admin-charts.js",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-CjV0dYzx.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true
+  },
+  "resources/js/public.js": {
+    "file": "assets/public-BrMOI-jg.js",
+    "name": "public",
+    "src": "resources/js/public.js",
+    "isEntry": true
+  }
+}

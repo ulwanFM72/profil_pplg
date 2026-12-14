@@ -3,16 +3,15 @@
 <div data-carousel role="region" aria-roledescription="carousel" aria-label="Karya unggulan siswa PPLG" tabindex="0" class="focus:outline-none focus-visible:ring-4 focus-visible:ring-sun">
     <div data-carousel-track class="nb-carousel-track relative flex snap-x snap-mandatory gap-6 overflow-x-auto px-1 pb-4 pr-2 pt-1">
         @foreach ($featured as $i => $s)
-            @php $bg = ['bg-sun', 'bg-sky', 'bg-leaf', 'bg-white'][$i % 4]; @endphp
             <article data-carousel-slide role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} dari {{ $total }}"
                      class="grid w-full flex-none snap-start border-[3px] border-ink bg-white shadow-nb md:grid-cols-5">
                 <a href="{{ route('showcase.show', $s->slug) }}" class="block border-b-[3px] border-ink md:col-span-3 md:border-b-0 md:border-r-[3px]" tabindex="-1" aria-hidden="true">
                     <x-thumb :src="$s->image_url" :alt="$s->judul" class="aspect-[16/10] h-full md:aspect-auto md:min-h-80" />
                 </a>
-                <div class="flex flex-col justify-between gap-4 p-5 md:col-span-2 md:p-6 {{ $bg }}">
+                <div class="flex flex-col justify-between gap-4 p-5 md:col-span-2 md:p-6 bg-white">
                     <div>
                         <p class="flex items-center justify-between gap-2">
-                            <span class="nb-tag bg-white">{{ $s->kategori }}</span>
+                            <span class="nb-tag bg-sun">{{ $s->kategori }}</span>
                             <span class="font-extrabold tabular-nums">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}/{{ str_pad($total, 2, '0', STR_PAD_LEFT) }}</span>
                         </p>
                         <h3 class="mt-4 text-2xl font-extrabold leading-tight sm:text-3xl">{{ $s->judul }}</h3>

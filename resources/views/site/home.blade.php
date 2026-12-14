@@ -42,6 +42,12 @@
         </div>
     </x-section>
 
+    @if ($showcase->isNotEmpty())
+    <x-section title="Karya Siswa" :href="route('showcase.index')" link="Semua karya" bg="bg-white">
+        @include('site.partials.showcase-carousel', ['featured' => $showcase])
+    </x-section>
+    @endif
+
     <x-section title="Laboratorium" :href="route('laboratorium.index')">
         @include('site.partials.lab-grid', ['labs' => $labs])
     </x-section>

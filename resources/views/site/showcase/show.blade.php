@@ -1,5 +1,5 @@
 <x-public-layout :title="$item->judul" :description="Str::limit($item->deskripsi, 150)">
-    <x-section :title="$item->judul" :href="route('showcase.index')" link="← Semua karya" bg="bg-white">
+    <x-section :title="$item->judul" :href="route('showcase.index')" link="Semua karya" bg="bg-white">
         <div class="grid gap-10 lg:grid-cols-5">
             <x-thumb :src="$item->image_url" :alt="$item->judul" class="nb-card aspect-[16/10] lg:col-span-3" />
             <div class="lg:col-span-2">
